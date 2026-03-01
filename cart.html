@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Panier — RetroWave</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay">
+  <button class="search-close-btn">&times;</button>
+  <div class="search-wrap">
+    <i class="fas fa-search" style="color:var(--amber);font-size:1.4rem"></i>
+    <input type="text" placeholder="Vinyles, artistes, instruments…" />
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark"><div class="logo-vinyl"></div></div>
+      <span class="logo-text">Retro<span>Wave</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="catalogue.html" class="nav-link">Catalogue</a>
+      <a href="index.html#how-it-works" class="nav-link">Comment ça marche</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="nav-icon search-trigger"><i class="fas fa-search"></i></button>
+      <a href="cart.html" class="nav-icon" style="color:var(--gold)">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge cart-badge">3</span>
+      </a>
+      <div class="nav-sep"></div>
+      <a href="login.html" class="nav-link" style="color:rgba(245,237,224,0.6);font-size:.83rem">Connexion</a>
+      <a href="register.html" class="btn btn-sm btn-dark" style="border:1px solid rgba(200,118,26,.3)">S'inscrire</a>
+      <a href="vendeur/dashboard.html" class="btn-sell"><i class="fas fa-store"></i> Vendre</a>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav">
+  <a href="index.html">Accueil</a>
+  <a href="catalogue.html">Catalogue</a>
+  <a href="vendeur/dashboard.html">Espace vendeur</a>
+  <div class="mobile-btns">
+    <a href="login.html" class="btn btn-sm btn-dark" style="border:1px solid rgba(200,118,26,.2);justify-content:center">Connexion</a>
+    <a href="vendeur/dashboard.html" class="btn btn-sm btn-amber" style="justify-content:center"><i class="fas fa-store"></i> Vendre</a>
+  </div>
+</div>
+
+<main>
+
+<!-- PAGE HEADER -->
+<div class="cart-page-header">
+  <div class="container">
+    <div class="cph-inner">
+      <div>
+        <nav style="display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--muted);margin-bottom:12px">
+          <a href="index.html" style="color:var(--muted)">Accueil</a>
+          <i class="fas fa-chevron-right" style="font-size:.55rem;color:rgba(200,118,26,.35)"></i>
+          <span style="color:var(--amber)">Mon Panier</span>
+        </nav>
+        <h1 class="cph-title">Mon Panier</h1>
+        <div class="cph-count" id="cart-items-count"><strong>3</strong> articles</div>
+      </div>
+      <div class="checkout-steps">
+        <div class="step-item">
+          <div class="step-num active">1</div>
+          <span class="step-label active">Panier</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <span class="step-label">Livraison</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <span class="step-label">Paiement</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="tick">✦ Livraison offerte dès 60€</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Paiement 100% sécurisé</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Retours gratuits 30 jours</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Code promo : RETRO10 → −10%</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Livraison offerte dès 60€</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Paiement 100% sécurisé</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Retours gratuits 30 jours</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Code promo : RETRO10 → −10%</span>
+    <span class="tick-sep">·</span>
+  </div>
+</div>
+
+<!-- CART MAIN -->
+<section class="cart-section">
+  <div class="container">
+
+    <!-- Empty cart -->
+    <div class="empty-cart" id="empty-cart">
+      <div class="empty-icon">🛒</div>
+      <h2 class="empty-title">Votre panier est vide</h2>
+      <p class="empty-desc">Découvrez nos vinyles, cassettes et instruments vintage pour commencer votre collection.</p>
+      <a href="catalogue.html" class="btn btn-amber btn-lg">
+        <i class="fas fa-record-vinyl"></i> Explorer le catalogue
+      </a>
+    </div>
+
+    <div class="cart-layout" id="cart-items-panel">
+
+      <!-- LEFT: ITEMS -->
+      <div class="cart-items-panel">
+        <div class="cart-items-header">
+          <div class="cart-items-title">Articles</div>
+          <label class="select-all-row" style="cursor:pointer">
+            <div class="custom-check-sm checked" id="select-all">✓</div>
+            <span>Tout sélectionner</span>
+          </label>
+        </div>
+
+        <!-- Free shipping progress -->
+        <div style="background:var(--linen);border:1px solid var(--wax);border-radius:var(--r-md);padding:14px 18px;margin-bottom:16px" id="shipping-progress-bar">
+          <div id="free-shipping-text" style="font-size:.78rem;font-weight:600;color:var(--sienna);margin-bottom:8px">
+            Plus que 5,01 € pour la livraison gratuite !
+          </div>
+          <div style="background:var(--wax-dark);border-radius:4px;height:6px;overflow:hidden">
+            <div id="free-shipping-progress" style="height:100%;background:linear-gradient(to right,var(--amber),var(--gold));border-radius:4px;width:0%;transition:width 1s ease"></div>
+          </div>
+        </div>
+
+        <div class="cart-items-list" id="cart-items-list">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Promo code -->
+        <div class="promo-section">
+          <div class="promo-title">
+            <i class="fas fa-tag"></i> Code promotionnel
+          </div>
+          <div class="promo-form">
+            <input type="text" class="promo-input" id="promo-input" placeholder="Entrez votre code (ex: RETRO10)" />
+            <button class="promo-btn" id="apply-promo">Appliquer</button>
+          </div>
+          <div class="promo-success" id="promo-success">
+            <i class="fas fa-check-circle"></i>
+            Code <strong>RETRO10</strong> appliqué — Réduction de 10% !
+          </div>
+        </div>
+
+        <!-- Seller breakdown -->
+        <div class="seller-breakdown" style="margin-top:16px">
+          <div class="sb-header">Récapitulatif par vendeur</div>
+          <div id="seller-breakdown-rows"><!-- Rendered by JS --></div>
+        </div>
+
+        <!-- Continue shopping -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px">
+          <a href="catalogue.html" class="btn btn-outline-dark btn-sm">
+            <i class="fas fa-arrow-left"></i> Continuer mes achats
+          </a>
+          <button onclick="document.querySelectorAll('.item-action-btn').forEach(b => b.click())" style="font-size:.78rem;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline">
+            Vider le panier
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT: SUMMARY -->
+      <div class="order-summary">
+        <div class="summary-card">
+          <div class="summary-header">
+            <i class="fas fa-receipt"></i>
+            <div class="summary-header-title">Récapitulatif</div>
+          </div>
+          <div class="summary-body">
+
+            <div class="summary-line">
+              <span class="summary-line-key">Sous-total (<span id="summary-item-count">3</span> articles)</span>
+              <span class="summary-line-val" id="summary-subtotal">184,99 €</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-line-key">Livraison</span>
+              <span class="summary-line-val free" id="summary-shipping">Gratuite 🎉</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-line-key">Code promo</span>
+              <span class="summary-line-val" id="summary-discount">—</span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+              <div class="summary-total-key">Total TTC</div>
+              <div class="summary-total-val" id="summary-total">184,99 €</div>
+            </div>
+            <div class="summary-tax-note">TVA incluse. Livraison calculée ci-dessus.</div>
+
+            <a href="checkout.html" class="checkout-btn">
+              <i class="fas fa-lock"></i> Procéder au paiement
+            </a>
+
+            <div class="pay-methods">
+              <div class="pay-method">VISA</div>
+              <div class="pay-method">MASTERCARD</div>
+              <div class="pay-method">PAYPAL</div>
+              <div class="pay-method">APPLE PAY</div>
+            </div>
+
+          </div>
+          <div class="summary-trust">
+            <div class="st-item"><i class="fas fa-shield-alt"></i> Paiement 100% sécurisé & crypté</div>
+            <div class="st-item"><i class="fas fa-undo"></i> Retours gratuits sous 30 jours</div>
+            <div class="st-item"><i class="fas fa-certificate"></i> Authenticité garantie sur tous les produits</div>
+            <div class="st-item"><i class="fas fa-headset"></i> Support 7j/7 par notre équipe</div>
+          </div>
+        </div>
+
+        <!-- Suggested product -->
+        <div style="margin-top:16px;background:var(--linen);border:1px solid var(--wax);border-radius:var(--r-lg);padding:18px">
+          <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Souvent acheté ensemble</div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:52px;height:52px;background:var(--parchment);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1.6rem;border:1px solid var(--wax)">☁️</div>
+            <div style="flex:1">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:var(--charcoal)">Rumours</div>
+              <div style="font-size:.75rem;color:var(--sienna)">Fleetwood Mac · Vinyle</div>
+            </div>
+            <div>
+              <div style="font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--charcoal);font-size:1rem">42 €</div>
+              <button onclick="window.location.href='product.html'" style="font-size:.7rem;color:var(--amber);background:none;border:none;cursor:pointer;font-weight:700;text-decoration:underline">+ Ajouter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="f-logo">
+          <div class="logo-vinyl" style="width:32px;height:32px;border-width:1.5px"></div>
+          <span class="f-logo-text">Retro<span>Wave</span></span>
+        </div>
+        <p class="f-desc">La marketplace de référence pour la musique vintage.</p>
+        <div class="f-socials">
+          <a href="#" class="f-social"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="f-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="f-social"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="f-col-title">Marketplace</div>
+        <ul class="f-links">
+          <li><a href="catalogue.html"><i class="fas fa-chevron-right"></i> Catalogue</a></li>
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col-title">Vendeur</div>
+        <ul class="f-links">
+          <li><a href="register.html"><i class="fas fa-chevron-right"></i> Créer ma boutique</a></li>
+          <li><a href="vendeur/dashboard.html"><i class="fas fa-chevron-right"></i> Mon dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col-title">Support</div>
+        <div class="f-contact-item"><i class="fas fa-envelope"></i> hello@retrowave.fr</div>
+        <div class="f-contact-item"><i class="fas fa-clock"></i> Lun–Ven : 9h–18h</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 RetroWave. <a href="#">CGV</a> · <a href="#">Confidentialité</a></span>
+      <div class="pay-icons">
+        <span class="pay-icon">VISA</span><span class="pay-icon">MC</span><span class="pay-icon">PAYPAL</span><span class="pay-icon">SSL 🔒</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top-btn"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" role="alert" aria-live="polite"></div>
+<script src="js/cart.js"></script>
+</body>
+</html>

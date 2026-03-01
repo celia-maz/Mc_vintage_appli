@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion — RetroWave</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- Fixed nav logo -->
+<div class="auth-nav">
+  <a href="index.html" class="auth-nav-logo">
+    <div class="logo-vinyl" style="width:32px;height:32px;border-width:1.5px"></div>
+    <span class="auth-nav-logo-text">Retro<span>Wave</span></span>
+  </a>
+</div>
+
+<div class="auth-page">
+
+  <!-- ════════════════════════
+       LEFT — Visual
+  ════════════════════════ -->
+  <div class="auth-visual">
+
+    <!-- Floating info cards -->
+    <div class="auth-float-1">
+      <div class="auth-float-label">Vendeurs actifs</div>
+      <div class="auth-float-value">1 247</div>
+      <div class="auth-float-sub"><i class="fas fa-store" style="font-size:.6rem"></i> En ligne maintenant</div>
+    </div>
+
+    <div class="auth-float-2">
+      <div class="auth-float-label">Dernière vente</div>
+      <div class="auth-float-value">Led Zep IV</div>
+      <div class="auth-float-sub"><i class="fas fa-check" style="font-size:.6rem"></i> 89,99 €</div>
+    </div>
+
+    <!-- Vinyl -->
+    <div class="auth-vinyl-wrap">
+      <div class="auth-vinyl"></div>
+    </div>
+
+    <!-- Quote -->
+    <div class="auth-quote">
+      <p class="auth-quote-text">
+        « La musique donne une âme à l'univers, des ailes à l'esprit... »
+      </p>
+      <div class="auth-quote-author">— Platon</div>
+    </div>
+
+    <!-- Bottom stats -->
+    <div style="
+      position:absolute; bottom:40px; left:0; right:0;
+      display:flex; justify-content:center; gap:40px;
+      z-index:2;
+    ">
+      <div style="text-align:center">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--cream)">520+</div>
+        <div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Produits</div>
+      </div>
+      <div style="width:1px;background:rgba(200,118,26,0.2)"></div>
+      <div style="text-align:center">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--cream)">1 247</div>
+        <div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Vendeurs</div>
+      </div>
+      <div style="width:1px;background:rgba(200,118,26,0.2)"></div>
+      <div style="text-align:center">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--cream)">4.9★</div>
+        <div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Note moy.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════════════
+       RIGHT — Form
+  ════════════════════════ -->
+  <div class="auth-form-panel">
+
+    <a href="index.html" class="auth-back">
+      <i class="fas fa-arrow-left"></i> Retour à l'accueil
+    </a>
+
+    <div class="auth-heading">
+      <div class="tag" style="margin-bottom:12px">Bienvenue</div>
+      <h1 class="auth-title" id="auth-title">
+        Bon retour <em>parmi nous</em>
+      </h1>
+      <p class="auth-subtitle" id="auth-subtitle">
+        Pas encore inscrit ? <a href="register.html">Créer un compte gratuit</a>
+      </p>
+    </div>
+
+    <!-- Mode toggle: buyer / seller -->
+    <div class="auth-mode-toggle">
+      <button class="auth-mode-btn active" data-mode="buyer">
+        <i class="fas fa-shopping-bag"></i> Acheteur
+      </button>
+      <button class="auth-mode-btn" data-mode="seller">
+        <i class="fas fa-store"></i> Vendeur
+      </button>
+    </div>
+
+    <!-- Social login -->
+    <div class="social-login">
+      <button class="social-btn social-google">
+        <i class="fab fa-google"></i> Google
+      </button>
+      <button class="social-btn social-facebook">
+        <i class="fab fa-facebook-f"></i> Facebook
+      </button>
+    </div>
+
+    <div class="auth-divider"><span>ou avec votre email</span></div>
+
+    <!-- Form -->
+    <form class="auth-form" id="login-form" novalidate>
+
+      <div class="auth-field">
+        <label class="auth-label" for="email">Adresse email <span style="color:var(--rust)">*</span></label>
+        <div class="auth-input-wrap">
+          <i class="fas fa-envelope auth-input-icon"></i>
+          <input
+            type="email"
+            id="email"
+            class="auth-input"
+            placeholder="votre@email.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+      </div>
+
+      <div class="auth-field">
+        <label class="auth-label" for="password">Mot de passe <span style="color:var(--rust)">*</span></label>
+        <div class="auth-input-wrap">
+          <i class="fas fa-lock auth-input-icon"></i>
+          <input
+            type="password"
+            id="password"
+            class="auth-input"
+            placeholder="••••••••"
+            required
+            autocomplete="current-password"
+            style="padding-right:44px"
+          />
+          <span class="auth-input-toggle"><i class="fas fa-eye"></i></span>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <label class="auth-remember">
+          <input type="checkbox" /> Se souvenir de moi
+        </label>
+        <a href="#" class="auth-forgot">Mot de passe oublié ?</a>
+      </div>
+
+      <button type="submit" class="auth-submit" id="login-btn">
+        <i class="fas fa-arrow-right"></i> Se connecter
+      </button>
+
+    </form>
+
+    <!-- Register promo block -->
+    <div style="
+      margin-top:28px;
+      padding:20px;
+      background:rgba(200,118,26,0.06);
+      border:1px solid rgba(200,118,26,0.2);
+      border-radius:var(--r-lg);
+    ">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--charcoal);margin-bottom:6px">
+        🏪 Vous voulez vendre ?
+      </div>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px;line-height:1.5">
+        Créez votre profil vendeur gratuitement et rejoignez +1 200 vendeurs actifs sur RetroWave.
+      </p>
+      <a href="register.html?mode=seller" class="btn btn-amber btn-sm" style="width:100%;justify-content:center">
+        <i class="fas fa-rocket"></i> Créer ma boutique gratuitement
+      </a>
+    </div>
+
+    <div class="auth-switch">
+      Pas encore de compte ? <a href="register.html">S'inscrire gratuitement</a>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" role="alert" aria-live="polite"></div>
+<script src="js/auth.js"></script>
+</body>
+</html>

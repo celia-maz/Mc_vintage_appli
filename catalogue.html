@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogue — RetroWave · Vinyles, Cassettes, Instruments, Posters</title>
+  <meta name="description" content="Parcourez des milliers de produits musicaux vintage. Vinyles rares, cassettes collectors, instruments d'époque et posters authentiques." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/catalogue.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     SEARCH OVERLAY
+════════════════════════════════════════ -->
+<div class="search-overlay" role="dialog">
+  <button class="search-close-btn">&times;</button>
+  <div class="search-wrap">
+    <i class="fas fa-search" style="color:var(--amber);font-size:1.4rem"></i>
+    <input type="text" placeholder="Vinyles, artistes, instruments…" />
+  </div>
+  <div class="search-tags">
+    <button class="search-tag-btn">Pink Floyd</button>
+    <button class="search-tag-btn">Fender 1965</button>
+    <button class="search-tag-btn">Jazz Vinyl</button>
+    <button class="search-tag-btn">Beatles</button>
+    <button class="search-tag-btn">Cassettes 80s</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">G<span>old</span></a>
+    <nav class="nav-mid">
+      <a href="index.html" class="nl active">Accueil</a>
+      <div class="nd">
+        <a href="catalogue.html" class="nl">Catalogue <i class="fas fa-chevron-down" style="font-size:.45rem;opacity:.5;margin-left:3px"></i></a>
+        <div class="drop">
+          <a href="catalogue.html?cat=vinyles"><i class="fas fa-record-vinyl"></i> Vinyles</a>
+          <a href="catalogue.html?cat=cassettes"><i class="fas fa-tape"></i> Cassettes</a>
+          <a href="catalogue.html?cat=instruments"><i class="fas fa-guitar"></i> Instruments</a>
+          <a href="catalogue.html?cat=posters"><i class="fas fa-image"></i> Posters & Art</a>
+          <div class="dd"></div>
+          <a href="catalogue.html?rare=1"><i class="fas fa-gem"></i> Éditions rares</a>
+        </div>
+      </div>
+      <a href="#how" class="nl">Comment ça marche</a>
+    </nav>
+    <div class="nav-r">
+      <button class="ni search-trigger" aria-label="Recherche"><i class="fas fa-search"></i></button>
+      <a href="cart.html" class="ni cart-icon" aria-label="Panier">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cbadge" id="cBadge">3</span>
+      </a>
+      <div class="nsep"></div>
+      <a href="login.html" class="ntxt">Connexion</a>
+      <a href="register.html" class="nbtn">S'inscrire</a>
+      <a href="register.html?role=seller" class="nsell">Vendre <i class="fas fa-store"></i></a>
+      <button class="hamburger" id="hbg"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<div class="mobile-nav">
+  <a href="index.html">Accueil</a>
+  <a href="catalogue.html">Catalogue</a>
+  <a href="catalogue.html?cat=vinyles">→ Vinyles</a>
+  <a href="catalogue.html?cat=cassettes">→ Cassettes</a>
+  <a href="catalogue.html?cat=instruments">→ Instruments</a>
+  <a href="catalogue.html?cat=posters">→ Posters</a>
+  <a href="vendeur/dashboard.html">Mon espace vendeur</a>
+  <div class="mobile-btns">
+    <a href="login.html" class="btn btn-sm btn-dark" style="border:1px solid rgba(200,118,26,.2);justify-content:center">Connexion</a>
+    <a href="vendeur/dashboard.html" class="btn btn-sm btn-amber" style="justify-content:center"><i class="fas fa-store"></i> Vendre</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ════════════════════════════════════════
+     PAGE HEADER
+════════════════════════════════════════ -->
+<div class="cat-page-header">
+  <div class="container">
+    <div class="header-inner">
+      <div class="header-left">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="index.html">Accueil</a>
+          <i class="fas fa-chevron-right"></i>
+          <span style="color:var(--amber)">Catalogue</span>
+        </nav>
+        <h1 class="header-title">
+          Notre <em>Catalogue</em>
+        </h1>
+        <p class="header-desc">
+          Explorez des centaines de produits musicaux vintage authentiques, vendus par nos passionnés certifiés.
+        </p>
+      </div>
+      <div class="header-right">
+        <div class="result-count" id="result-count">
+          <strong>16</strong> produits trouvés
+        </div>
+        <a href="vendeur/add-product.html" class="btn btn-amber btn-sm">
+          <i class="fas fa-plus"></i> Publier un produit
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     CATEGORY QUICK TABS
+════════════════════════════════════════ -->
+<div class="cat-quick-tabs">
+  <div class="cat-tabs-inner">
+    <button class="cat-tab active" data-cat="all">
+      <span class="cat-tab-icon">✦</span> Tout
+      <span class="cat-tab-count">520</span>
+    </button>
+    <button class="cat-tab" data-cat="vinyles">
+      <span class="cat-tab-icon">🎵</span> Vinyles
+      <span class="cat-tab-count">218</span>
+    </button>
+    <button class="cat-tab" data-cat="cassettes">
+      <span class="cat-tab-icon">📼</span> Cassettes
+      <span class="cat-tab-count">94</span>
+    </button>
+    <button class="cat-tab" data-cat="instruments">
+      <span class="cat-tab-icon">🎸</span> Instruments
+      <span class="cat-tab-count">132</span>
+    </button>
+    <button class="cat-tab" data-cat="posters">
+      <span class="cat-tab-icon">🖼️</span> Posters
+      <span class="cat-tab-count">76</span>
+    </button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TICKER
+════════════════════════════════════════ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="tick">✦ Livraison offerte dès 60€</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Paiement 100% sécurisé</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Produits certifiés et authentifiés</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Retours gratuits 30 jours</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Vendez vos collections dès maintenant</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Livraison offerte dès 60€</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Paiement 100% sécurisé</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Produits certifiés et authentifiés</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Retours gratuits 30 jours</span>
+    <span class="tick-sep">·</span>
+    <span class="tick">✦ Vendez vos collections dès maintenant</span>
+    <span class="tick-sep">·</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     MAIN LAYOUT
+════════════════════════════════════════ -->
+<div class="container">
+  <div class="catalogue-layout">
+
+    <!-- ═══════════════════
+         SIDEBAR FILTERS
+    ═══════════════════ -->
+    <aside class="sidebar" aria-label="Filtres">
+
+      <!-- Active filters row -->
+      <div class="sidebar-card" id="active-filters-card" style="display:none">
+        <div id="active-filters-row" class="active-filters"></div>
+      </div>
+
+      <!-- Search -->
+      <div class="sidebar-card">
+        <div class="sidebar-body" style="padding:16px 18px">
+          <label class="filter-search" for="filter-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="filter-search" placeholder="Rechercher un produit…" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="sidebar-card">
+        <div class="sidebar-header">
+          <div class="sidebar-title">
+            <i class="fas fa-th-large"></i> Catégories
+          </div>
+          <div class="sidebar-toggle open"><i class="fas fa-minus"></i></div>
+        </div>
+        <div class="sidebar-body">
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="checkbox" class="cat-checkbox" value="vinyles" />
+              <div class="filter-option-left">
+                <div class="custom-check"></div>
+                <span>🎵 Vinyles</span>
+              </div>
+              <span class="filter-option-count">218</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="cat-checkbox" value="cassettes" />
+              <div class="filter-option-left">
+                <div class="custom-check"></div>
+                <span>📼 Cassettes</span>
+              </div>
+              <span class="filter-option-count">94</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="cat-checkbox" value="instruments" />
+              <div class="filter-option-left">
+                <div class="custom-check"></div>
+                <span>🎸 Instruments</span>
+              </div>
+              <span class="filter-option-count">132</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="cat-checkbox" value="posters" />
+              <div class="filter-option-left">
+                <div class="custom-check"></div>
+                <span>🖼️ Posters</span>
+              </div>
+              <span class="filter-option-count">76</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price range -->
+      <div class="sidebar-card">
+        <div class="sidebar-header">
+          <div class="sidebar-title"><i class="fas fa-tag"></i> Prix</div>
+          <div class="sidebar-toggle open"><i class="fas fa-minus"></i></div>
+        </div>
+        <div class="sidebar-body">
+          <div class="price-range-display">
+            <div>
+              <div class="price-label">Min</div>
+              <div class="price-val">0 €</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price-label">Max</div>
+              <div class="price-val" id="price-max-display">5 000 €</div>
+            </div>
+          </div>
+          <div class="range-slider">
+            <div class="range-fill"></div>
+            <input type="range" id="price-max" min="0" max="5000" value="5000" step="10" />
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-top:6px">
+            <span>0 €</span>
+            <span>5 000 €</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Condition -->
+      <div class="sidebar-card">
+        <div class="sidebar-header">
+          <div class="sidebar-title"><i class="fas fa-award"></i> État</div>
+          <div class="sidebar-toggle open"><i class="fas fa-minus"></i></div>
+        </div>
+        <div class="sidebar-body">
+          <div class="condition-grid">
+            <button class="condition-btn" data-val="parfait">Parfait</button>
+            <button class="condition-btn" data-val="excellent">Excellent</button>
+            <button class="condition-btn" data-val="bon">Bon</button>
+            <button class="condition-btn" data-val="correct">Correct</button>
+          </div>
+          <p style="font-size:.72rem;color:var(--muted);margin-top:10px;line-height:1.5">
+            Chaque état est certifié par notre équipe d'experts.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rating -->
+      <div class="sidebar-card">
+        <div class="sidebar-header">
+          <div class="sidebar-title"><i class="fas fa-star"></i> Note vendeur</div>
+          <div class="sidebar-toggle open"><i class="fas fa-minus"></i></div>
+        </div>
+        <div class="sidebar-body">
+          <div class="rating-options">
+            <div class="rating-opt" data-rating="5">
+              <span class="rating-stars-display">★★★★★</span>
+              <span class="rating-count">5 étoiles seulement</span>
+            </div>
+            <div class="rating-opt" data-rating="4">
+              <span class="rating-stars-display">★★★★☆</span>
+              <span class="rating-count">4 étoiles et +</span>
+            </div>
+            <div class="rating-opt" data-rating="3">
+              <span class="rating-stars-display">★★★☆☆</span>
+              <span class="rating-count">3 étoiles et +</span>
+            </div>
+            <div class="rating-opt" data-rating="0">
+              <span style="color:var(--muted);font-size:.82rem">Toutes les notes</span>
+              <span class="rating-count">réinitialiser</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sellers -->
+      <div class="sidebar-card">
+        <div class="sidebar-header">
+          <div class="sidebar-title"><i class="fas fa-store"></i> Vendeurs</div>
+          <div class="sidebar-toggle open"><i class="fas fa-minus"></i></div>
+        </div>
+        <div class="sidebar-body">
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="checkbox" />
+              <div class="filter-option-left">
+                <div class="custom-check"></div>
+                <span>Jean-Pierre</span>
+              </div>
+              <span class="pcc-seller-rating" style="font-size:.72rem;color:var(--amber)">⭐ 4.9</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" />
+              <div class="filter-option-left">
+                <div class="custom-check"></div>
+                <span>VinyMania</span>
+              </div>
+              <span class="pcc-seller-rating" style="font-size:.72rem;color:var(--amber)">⭐ 5.0</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" />
+              <div class="filter-option-left">
+                <div class="custom-check"></div>
+                <span>RétroArt</span>
+              </div>
+              <span class="pcc-seller-rating" style="font-size:.72rem;color:var(--amber)">⭐ 4.8</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" />
+              <div class="filter-option-left">
+                <div class="custom-check"></div>
+                <span>SoundBox</span>
+              </div>
+              <span class="pcc-seller-rating" style="font-size:.72rem;color:var(--amber)">⭐ 4.9</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clear all -->
+      <button
+        id="clear-filters"
+        class="btn btn-outline-dark btn-sm"
+        style="width:100%;justify-content:center;margin-top:4px"
+      >
+        <i class="fas fa-times"></i> Effacer tous les filtres
+      </button>
+
+      <!-- Sell banner in sidebar -->
+      <div style="
+        margin-top:20px;
+        background: linear-gradient(135deg, var(--mahogany) 0%, var(--espresso) 100%);
+        border: 1px solid rgba(200,118,26,0.25);
+        border-radius: var(--r-lg);
+        padding: 24px 20px;
+        text-align: center;
+      ">
+        <div style="font-size:1.8rem;margin-bottom:10px">🏪</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream);font-weight:700;margin-bottom:8px">
+          Vous aussi, vendez !
+        </div>
+        <p style="font-size:.78rem;color:var(--muted);line-height:1.5;margin-bottom:16px">
+          Publiez vos collections et rejoignez 1 200+ vendeurs actifs.
+        </p>
+        <a href="register.html" class="btn btn-gold btn-sm" style="width:100%;justify-content:center">
+          <i class="fas fa-rocket"></i> Créer ma boutique
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- ═══════════════════
+         PRODUCTS AREA
+    ═══════════════════ -->
+    <div class="products-area">
+
+      <!-- Featured banner -->
+      <div class="featured-banner">
+        <div>
+          <div class="fb-tag">
+            <i class="fas fa-fire"></i> Éditions limitées — partent vite
+          </div>
+          <div class="fb-title">Vinyles rares cette semaine</div>
+          <div class="fb-sub">12 pièces exceptionnelles viennent d'être ajoutées par nos vendeurs experts</div>
+        </div>
+        <div class="fb-action">
+          <button class="btn btn-outline" onclick="document.querySelector('.cat-tab[data-cat=vinyles]').click()">
+            <i class="fas fa-record-vinyl"></i> Voir les vinyles
+          </button>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <span class="sort-label">Trier par :</span>
+          <select class="sort-select" id="sort-select">
+            <option value="default">Pertinence</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="newest">Plus récent</option>
+            <option value="oldest">Plus ancien</option>
+            <option value="rating">Mieux notés</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <button class="view-btn active" id="btn-grid" title="Vue grille">
+            <i class="fas fa-th"></i>
+          </button>
+          <button class="view-btn" id="btn-list" title="Vue liste">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- GRID VIEW -->
+      <div class="products-grid-view" id="products-grid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- LIST VIEW -->
+      <div class="products-list-view" id="products-list">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- No results -->
+      <div class="no-results" id="no-results">
+        <div class="no-results-icon">🔍</div>
+        <h3>Aucun produit trouvé</h3>
+        <p>Essayez de modifier vos filtres ou votre recherche.</p>
+        <button class="btn btn-amber" id="clear-filters-empty" onclick="document.getElementById('clear-filters').click()">
+          <i class="fas fa-times"></i> Réinitialiser les filtres
+        </button>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="f-logo">
+          <div class="logo-vinyl" style="width:32px;height:32px;border-width:1.5px"></div>
+          <span class="f-logo-text">Retro<span>Wave</span></span>
+        </div>
+        <p class="f-desc">La marketplace de référence pour la musique vintage. Achetez et vendez en toute confiance.</p>
+        <div class="f-socials">
+          <a href="#" class="f-social"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="f-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="f-social"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="f-social"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="f-col-title">Marketplace</div>
+        <ul class="f-links">
+          <li><a href="catalogue.html"><i class="fas fa-chevron-right"></i> Catalogue</a></li>
+          <li><a href="catalogue.html?new=1"><i class="fas fa-chevron-right"></i> Nouveautés</a></li>
+          <li><a href="catalogue.html?rare=1"><i class="fas fa-chevron-right"></i> Éditions rares</a></li>
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col-title">Espace Vendeur</div>
+        <ul class="f-links">
+          <li><a href="register.html"><i class="fas fa-chevron-right"></i> Créer ma boutique</a></li>
+          <li><a href="vendeur/dashboard.html"><i class="fas fa-chevron-right"></i> Mon dashboard</a></li>
+          <li><a href="vendeur/add-product.html"><i class="fas fa-chevron-right"></i> Ajouter un produit</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Tarifs & commissions</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-col-title">Support</div>
+        <div class="f-contact-item"><i class="fas fa-envelope"></i> hello@retrowave.fr</div>
+        <div class="f-contact-item"><i class="fas fa-phone"></i> +33 1 23 45 67 89</div>
+        <div class="f-contact-item"><i class="fas fa-clock"></i> Lun–Ven : 9h–18h</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 RetroWave. Tous droits réservés. <a href="#">CGV</a> · <a href="#">Confidentialité</a></span>
+      <div class="pay-icons">
+        <span class="pay-icon">VISA</span>
+        <span class="pay-icon">MC</span>
+        <span class="pay-icon">PAYPAL</span>
+        <span class="pay-icon">SSL 🔒</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top-btn"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" role="alert" aria-live="polite"></div>
+
+<script src="js/catalogue.js"></script>
+</body>
+</html>

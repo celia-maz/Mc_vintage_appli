@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold — Musique Vintage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close">&times;</button>
+  <div class="search-box">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="Rechercher vinyles, artistes, instruments…" />
+  </div>
+  <div class="search-hints">
+    <span>Pink Floyd</span><span>Fender 1965</span><span>Jazz Vinyl</span><span>Beatles</span><span>Cassettes 80s</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">G<span>old</span></a>
+    <nav class="nav-mid">
+      <a href="index.html" class="nl active">Accueil</a>
+      <div class="nd">
+        <a href="catalogue.html" class="nl">Catalogue <i class="fas fa-chevron-down" style="font-size:.45rem;opacity:.5;margin-left:3px"></i></a>
+        <div class="drop">
+          <a href="catalogue.html?cat=vinyles"><i class="fas fa-record-vinyl"></i> Vinyles</a>
+          <a href="catalogue.html?cat=cassettes"><i class="fas fa-tape"></i> Cassettes</a>
+          <a href="catalogue.html?cat=instruments"><i class="fas fa-guitar"></i> Instruments</a>
+          <a href="catalogue.html?cat=posters"><i class="fas fa-image"></i> Posters & Art</a>
+          <div class="dd"></div>
+          <a href="catalogue.html?rare=1"><i class="fas fa-gem"></i> Éditions rares</a>
+        </div>
+      </div>
+      <a href="#how" class="nl">Comment ça marche</a>
+    </nav>
+    <div class="nav-r">
+      <button class="ni search-trigger" aria-label="Recherche"><i class="fas fa-search"></i></button>
+      <a href="cart.html" class="ni cart-icon" aria-label="Panier">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cbadge" id="cBadge">3</span>
+      </a>
+      <div class="nsep"></div>
+      <a href="login.html" class="ntxt">Connexion</a>
+      <a href="register.html" class="nbtn">S'inscrire</a>
+      <a href="register.html?role=seller" class="nsell">Vendre <i class="fas fa-store"></i></a>
+      <button class="hamburger" id="hbg"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mob-nav" id="mobNav">
+  <a href="index.html">Accueil</a>
+  <a href="catalogue.html">Catalogue</a>
+  <a href="catalogue.html?cat=vinyles">→ Vinyles</a>
+  <a href="catalogue.html?cat=cassettes">→ Cassettes</a>
+  <a href="catalogue.html?cat=instruments">→ Instruments</a>
+  <a href="#how">Comment ça marche</a>
+  <div class="mb-btns">
+    <a href="login.html">Connexion</a>
+    <a href="register.html?role=seller" class="mb-sell">Vendre</a>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <!-- Auto-sliding background -->
+  <div class="hero-slides" id="heroSlides">
+    <div class="hslide active" style="background: url('assets/images/hover/first.jpg') center/cover no-repeat; background-color:#1a0e05">
+      <div class="hslide-overlay"></div>
+    </div>
+    <div class="hslide" style="background: url('assets/images/hover/second.jpg') center/cover no-repeat; background-color:#2d1508">
+      <div class="hslide-overlay"></div>
+    </div>
+    <div class="hslide" style="background: url('assets/images/hover/third.jpg') center/cover no-repeat; background-color:#3d1f0a">
+      <div class="hslide-overlay"></div>
+    </div>
+    <div class="hslide" style="background: url('assets/images/hover/forth.jpg') center/cover no-repeat; background-color:#1a0e05">
+      <div class="hslide-overlay"></div>
+    </div>
+    <!-- Progress bar -->
+    <div class="slide-progress"><div class="slide-prog-bar" id="progBar"></div></div>
+    <!-- Dots -->
+    <div class="slide-dots" id="slideDots">
+      <span class="sdot active"></span>
+      <span class="sdot"></span>
+      <span class="sdot"></span>
+      <span class="sdot"></span>
+    </div>
+    <!-- Slide counter -->
+    <div class="slide-counter" id="slideCounter">01 / 04</div>
+  </div>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="heline"></span>
+      <span>Marketplace · Son Vintage</span>
+    </div>
+    <h1 class="hero-title">
+      Le Son<br/>du Passé,<br/><em>Revit.</em>
+    </h1>
+    <p class="hero-sub">Des milliers de vinyles, cassettes &amp; instruments<br/>sélectionnés par des passionnés.</p>
+    <div class="hero-btns">
+      <a href="#categories" class="hb-primary js-scroll-cats">
+        Explorer
+        <span class="hb-arr">→</span>
+      </a>
+      <a href="register.html?role=buyer" class="hb-sec">Acheter</a>
+      <a href="register.html?role=seller" class="hb-ter">Vendre</a>
+    </div>
+    <div class="hero-trust">
+      <i class="fas fa-shield-alt"></i> Paiement sécurisé
+      <span class="htdot"></span>
+      <i class="fas fa-certificate"></i> Certifié authentique
+      <span class="htdot"></span>
+      <i class="fas fa-undo"></i> Retours 30j
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="hero-scroll-hint">
+    <div class="hsh-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner" id="tickerInner">
+    <span>✦ Livraison offerte dès 60€</span>
+    <span class="ts">·</span>
+    <span>✦ Vendez en 2 min</span>
+    <span class="ts">·</span>
+    <span>✦ +1 247 vendeurs actifs</span>
+    <span class="ts">·</span>
+    <span>✦ Paiement 100% sécurisé</span>
+    <span class="ts">·</span>
+    <span>✦ Retours gratuits 30 jours</span>
+    <span class="ts">·</span>
+    <span>✦ Commission 8% seulement</span>
+    <span class="ts">·</span>
+    <span>✦ Authenticité certifiée</span>
+    <span class="ts">·</span>
+  </div>
+</div>
+
+<!-- ═══ CATEGORIES ═══ -->
+<section class="sec" id="categories">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div>
+        <div class="sec-lbl">Collections</div>
+        <h2 class="sec-ttl">Explorer par <em>catégorie</em></h2>
+      </div>
+      <a href="catalogue.html" class="sec-more">Tout voir →</a>
+    </div>
+
+    <div class="cat-grid">
+      <a href="catalogue.html?cat=vinyles" class="ccard big">
+        <div class="ccard-bg"><img src="assets/images/categories/vinyle.jpg" alt="Vinyles" onerror="this.style.display='none'"></div>
+        <div class="ccard-shade"></div>
+        <div class="ccard-body">
+          <span class="cpill">Le plus populaire</span>
+          <div class="cname">Vinyles</div>
+          <div class="ccount">218 références</div>
+          <div class="cgo">Explorer →</div>
+        </div>
+      </a>
+      <a href="catalogue.html?cat=cassettes" class="ccard">
+        <div class="ccard-bg"><img src="assets/images/categories/cassetes.jpg" alt="Cassettes" onerror="this.style.display='none'"></div>
+        <div class="ccard-shade"></div>
+        <div class="ccard-body">
+          <span class="cpill">Rétro</span>
+          <div class="cname">Cassettes</div>
+          <div class="ccount">94 références</div>
+          <div class="cgo">Explorer →</div>
+        </div>
+      </a>
+      <a href="catalogue.html?cat=instruments" class="ccard">
+        <div class="ccard-bg"><img src="assets/images/categories/instruments.jpg" alt="Instruments" onerror="this.style.display='none'"></div>
+        <div class="ccard-shade"></div>
+        <div class="ccard-body">
+          <div class="cname">Instruments</div>
+          <div class="ccount">132 références</div>
+          <div class="cgo">Explorer →</div>
+        </div>
+      </a>
+      <a href="catalogue.html?cat=posters" class="ccard">
+        <div class="ccard-bg"><img src="assets/images/categories/posters.jpg" alt="Posters" onerror="this.style.display='none'"></div>
+        <div class="ccard-shade"></div>
+        <div class="ccard-body">
+          <span class="cpill">Art</span>
+          <div class="cname">Posters</div>
+          <div class="ccount">76 références</div>
+          <div class="cgo">Explorer →</div>
+        </div>
+      </a>
+      <a href="catalogue.html?cat=electronique" class="ccard">
+        <div class="ccard-bg"><img src="assets/images/categories/electro.jpg" alt="Électronique" onerror="this.style.display='none'"></div>
+        <div class="ccard-shade"></div>
+        <div class="ccard-body">
+          <div class="cname">Électronique</div>
+          <div class="ccount">58 références</div>
+          <div class="cgo">Explorer →</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="sec sec-light">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div>
+        <div class="sec-lbl">Tendances</div>
+        <h2 class="sec-ttl">Produits <em>populaires</em></h2>
+      </div>
+      <a href="catalogue.html" class="sec-more">Voir tout →</a>
+    </div>
+
+    <div class="frow">
+      <button class="fb active">Tous</button>
+      <button class="fb">Vinyles</button>
+      <button class="fb">Cassettes</button>
+      <button class="fb">Instruments</button>
+      <button class="fb">Posters</button>
+      <button class="fb">Rares</button>
+    </div>
+
+    <div class="pgrid">
+      <article class="pcard">
+        <a href="product.html?id=led-zeppelin-iv" class="pcard-link" aria-label="Voir Led Zeppelin IV"></a>
+        <div class="pthumb">
+          <img src="assets/images/products/led.jpg" alt="Led Zeppelin IV" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="pemoji" style="display:none">🎵</div>
+          <span class="pbadge rare">Rare</span>
+          <button class="pfav">♡</button>
+          <button class="padd" data-p="Led Zeppelin IV"><i class="fas fa-plus"></i> Ajouter</button>
+        </div>
+        <div class="pbody">
+          <div class="pmeta">Vinyle · 1971</div>
+          <div class="pname">Led Zeppelin IV</div>
+          <div class="pfoot">
+            <span class="pprice">89,99 €</span><span class="pold">110 €</span>
+            <span class="pstars">★★★★★</span>
+          </div>
+        </div>
+      </article>
+      <article class="pcard">
+        <a href="product.html?id=the-wall" class="pcard-link" aria-label="Voir The Wall"></a>
+        <div class="pthumb">
+          <div class="pemoji">🌊</div>
+          <span class="pbadge new">Nouveau</span>
+          <button class="pfav">♡</button>
+          <button class="padd" data-p="The Wall"><i class="fas fa-plus"></i> Ajouter</button>
+        </div>
+        <div class="pbody">
+          <div class="pmeta">Vinyle · 1979</div>
+          <div class="pname">The Wall</div>
+          <div class="pfoot">
+            <span class="pprice">74,00 €</span>
+            <span class="pstars">★★★★★</span>
+          </div>
+        </div>
+      </article>
+      <article class="pcard">
+        <a href="product.html?id=thriller" class="pcard-link" aria-label="Voir Thriller"></a>
+        <div class="pthumb">
+          <div class="pemoji">📼</div>
+          <span class="pbadge sale">-30%</span>
+          <button class="pfav">♡</button>
+          <button class="padd" data-p="Thriller"><i class="fas fa-plus"></i> Ajouter</button>
+        </div>
+        <div class="pbody">
+          <div class="pmeta">Cassette · 1982</div>
+          <div class="pname">Thriller</div>
+          <div class="pfoot">
+            <span class="pprice">21,00 €</span><span class="pold">30 €</span>
+            <span class="pstars">★★★★☆</span>
+          </div>
+        </div>
+      </article>
+      <article class="pcard">
+        <a href="product.html?id=fender-65" class="pcard-link" aria-label="Voir Fender Stratocaster"></a>
+        <div class="pthumb">
+          <div class="pemoji">🎸</div>
+          <span class="pbadge rare">Rare</span>
+          <button class="pfav">♡</button>
+          <button class="padd" data-p="Fender '65"><i class="fas fa-plus"></i> Ajouter</button>
+        </div>
+        <div class="pbody">
+          <div class="pmeta">Guitare · Années 60</div>
+          <div class="pname">Fender Stratocaster '65</div>
+          <div class="pfoot">
+            <span class="pprice">1 240 €</span>
+            <span class="pstars">★★★★★</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SELLERS ═══ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div>
+        <div class="sec-lbl">Communauté</div>
+        <h2 class="sec-ttl">Vendeurs <em>populaires</em></h2>
+      </div>
+      <a href="vendeurs.html" class="sec-more">Tous les vendeurs →</a>
+    </div>
+    <div class="sgrid">
+      <div class="scard">
+        <div class="sav" style="background:linear-gradient(135deg,#B53324,#7a2015)">JP</div>
+        <div class="sname">Jean-Pierre V.</div>
+        <div class="sspec">Vinyles Rock classique</div>
+        <div class="srow">
+          <div class="ss"><b>4.9</b><small>Note</small></div>
+          <div class="ss"><b>248</b><small>Ventes</small></div>
+          <div class="ss"><b>134</b><small>Produits</small></div>
+        </div>
+        <div class="sstars">★★★★★</div>
+        <a href="vendeur/profile.html?id=jean-pierre" class="sbtn">Voir boutique</a>
+      </div>
+      <div class="scard">
+        <div class="sav" style="background:linear-gradient(135deg,#E5A657,#c07d30)">ML</div>
+        <div class="sname">Marie-Louise R.</div>
+        <div class="sspec">Cassettes & Soul</div>
+        <div class="srow">
+          <div class="ss"><b>5.0</b><small>Note</small></div>
+          <div class="ss"><b>192</b><small>Ventes</small></div>
+          <div class="ss"><b>87</b><small>Produits</small></div>
+        </div>
+        <div class="sstars">★★★★★</div>
+        <a href="vendeur/profile.html?id=marie-louise" class="sbtn">Voir boutique</a>
+      </div>
+      <div class="scard">
+        <div class="sav" style="background:linear-gradient(135deg,#DFBC94,#a07040)">RA</div>
+        <div class="sname">RétroArt Studio</div>
+        <div class="sspec">Instruments & Posters</div>
+        <div class="srow">
+          <div class="ss"><b>4.8</b><small>Note</small></div>
+          <div class="ss"><b>315</b><small>Ventes</small></div>
+          <div class="ss"><b>210</b><small>Produits</small></div>
+        </div>
+        <div class="sstars">★★★★★</div>
+        <a href="vendeur/profile.html?id=retroart" class="sbtn">Voir boutique</a>
+      </div>
+      <div class="scard">
+        <div class="sav" style="background:linear-gradient(135deg,#B53324,#E5A657)">TK</div>
+        <div class="sname">TomKaz Records</div>
+        <div class="sspec">Jazz & Éditions rares</div>
+        <div class="srow">
+          <div class="ss"><b>4.7</b><small>Note</small></div>
+          <div class="ss"><b>156</b><small>Ventes</small></div>
+          <div class="ss"><b>98</b><small>Produits</small></div>
+        </div>
+        <div class="sstars">★★★★☆</div>
+        <a href="vendeur/profile.html?id=tomkaz" class="sbtn">Voir boutique</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="sec sec-dark" id="how">
+  <div class="wrap">
+    <div class="sec-hd centered">
+      <div>
+        <div class="sec-lbl light">Simple & rapide</div>
+        <h2 class="sec-ttl light">Comment <em>ça marche ?</em></h2>
+      </div>
+    </div>
+    <div class="hiw-tabs">
+      <button class="ht active" data-m="buy">J'achète</button>
+      <button class="ht" data-m="sell">Je vends</button>
+    </div>
+    <div class="hiw-steps" id="hiwSteps"></div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section class="stats-band">
+  <div class="wrap">
+    <div class="stats-row" id="statsRow">
+      <div class="st-cell">
+        <div class="st-num" data-to="520" data-sfx="+"><span class="cv">0</span>+</div>
+        <div class="st-lbl">Produits</div>
+      </div>
+      <div class="st-sep"></div>
+      <div class="st-cell">
+        <div class="st-num" data-to="1247" data-sfx="+"><span class="cv">0</span>+</div>
+        <div class="st-lbl">Vendeurs actifs</div>
+      </div>
+      <div class="st-sep"></div>
+      <div class="st-cell">
+        <div class="st-num" data-to="8500" data-sfx="+"><span class="cv">0</span>+</div>
+        <div class="st-lbl">Clients satisfaits</div>
+      </div>
+      <div class="st-sep"></div>
+      <div class="st-cell">
+        <div class="st-num" data-to="98" data-sfx="%"><span class="cv">0</span>%</div>
+        <div class="st-lbl">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="sec sec-light">
+  <div class="wrap">
+    <div class="sec-hd centered">
+      <div>
+        <div class="sec-lbl">Avis clients</div>
+        <h2 class="sec-ttl">Ce qu'ils <em>disent</em></h2>
+      </div>
+    </div>
+    <div class="tgrid">
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="tquote">« J'ai trouvé un vinyle de Miles Davis que je cherchais depuis 3 ans, en parfait état. Le vendeur a même joint une note sur l'histoire du disque. Incroyable. »</p>
+        <div class="tauthor">
+          <div class="tav">🎧</div>
+          <div><div class="tname">Sophie M.</div><div class="trole">Collectionneuse, Paris</div></div>
+          <span class="tbadge">Acheteur</span>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="tquote">« En 6 mois, j'ai vendu 200 vinyles pour plus de 8 000€. Les paiements sont rapides. La meilleure plateforme pour vendeurs sérieux. »</p>
+        <div class="tauthor">
+          <div class="tav">🏪</div>
+          <div><div class="tname">Jacques D.</div><div class="trole">Vendeur Pro — 200+ ventes</div></div>
+          <span class="tbadge" style="color:#B53324;border-color:rgba(181,51,36,.25)">Vendeur</span>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="tquote">« Interface superbe et intuitive. J'adore pouvoir gérer ma boutique et mes achats depuis le même profil. »</p>
+        <div class="tauthor">
+          <div class="tav">🎸</div>
+          <div><div class="tname">Marc L.</div><div class="trole">Acheteur & Vendeur, Lyon</div></div>
+          <span class="tbadge">Les deux</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="ftop">
+      <div class="fbrand">
+        <div class="flogo">G<span>old</span></div>
+        <p>La marketplace de référence pour la musique vintage. Achetez et vendez avec confiance.</p>
+        <div class="fsocials">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="fcol"><div class="fctitle">Marketplace</div>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="catalogue.html?new=1">Nouveautés</a>
+        <a href="catalogue.html?rare=1">Éditions rares</a>
+        <a href="catalogue.html?sale=1">Ventes flash</a>
+      </div>
+      <div class="fcol"><div class="fctitle">Vendeurs</div>
+        <a href="register.html?role=seller">Créer ma boutique</a>
+        <a href="vendeur/dashboard.html">Dashboard</a>
+        <a href="vendeur/add-product.html">Ajouter un produit</a>
+        <a href="#">Tarifs & commissions</a>
+        <a href="#">Guide vendeur</a>
+      </div>
+      <div class="fcol"><div class="fctitle">Contact</div>
+        <a href="mailto:hello@retrowave.fr">hello@retrowave.fr</a>
+        <a href="tel:+33123456789">+33 1 23 45 67 89</a>
+        <a href="#">Lun–Ven 9h–18h</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Gold Marketplace · <a href="#">CGV</a> · <a href="#">Confidentialité</a></span>
+      <div class="fpay"><span>VISA</span><span>MC</span><span>PAYPAL</span><span>APPLE PAY</span></div>
+    </div>
+  </div>
+</footer>
+
+<button class="up-btn" id="upBtn" aria-label="Haut de page"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast"><i class="fas fa-check"></i> <span id="tmsg"></span></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

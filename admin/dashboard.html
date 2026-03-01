@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Administration — RetroWave</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/admin.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="admin-body">
+
+<button class="admin-mobile-toggle"><i class="fas fa-bars"></i></button>
+
+<!-- ════════════════════════════════
+     ADMIN SIDEBAR
+════════════════════════════════ -->
+<aside class="admin-sidebar">
+  <a href="../index.html" class="as-logo">
+    <div class="logo-vinyl" style="width:26px;height:26px;border-width:1.5px;border-color:rgba(200,118,26,0.4)"></div>
+    <div>
+      <div class="as-logo-text">Retro<span>Wave</span></div>
+      <div class="as-logo-badge">Admin</div>
+    </div>
+  </a>
+
+  <div class="as-admin-card">
+    <div class="as-admin-avatar">AD</div>
+    <div>
+      <div class="as-admin-name">Admin Principal</div>
+      <div class="as-admin-role"><i class="fas fa-crown"></i> Super Admin</div>
+    </div>
+  </div>
+
+  <div class="as-section">Vue d'ensemble</div>
+  <a href="dashboard.html" class="as-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+  <a href="#" class="as-link"><i class="fas fa-chart-line"></i> Analytics</a>
+  <a href="#" class="as-link"><i class="fas fa-bell"></i> Alertes <span class="as-badge red">3</span></a>
+
+  <div class="as-section">Utilisateurs</div>
+  <a href="#" class="as-link"><i class="fas fa-users"></i> Tous les membres <span class="as-badge">8 492</span></a>
+  <a href="#" class="as-link"><i class="fas fa-store"></i> Vendeurs <span class="as-badge">1 247</span></a>
+  <a href="#" class="as-link"><i class="fas fa-user-shield"></i> Modération <span class="as-badge red">5</span></a>
+
+  <div class="as-section">Contenu</div>
+  <a href="#" class="as-link"><i class="fas fa-box-open"></i> Produits <span class="as-badge">520</span></a>
+  <a href="#" class="as-link"><i class="fas fa-shopping-bag"></i> Commandes</a>
+  <a href="#" class="as-link"><i class="fas fa-star"></i> Avis clients</a>
+  <a href="#" class="as-link"><i class="fas fa-flag"></i> Signalements <span class="as-badge red">8</span></a>
+
+  <div class="as-section">Finance</div>
+  <a href="#" class="as-link"><i class="fas fa-euro-sign"></i> Transactions</a>
+  <a href="#" class="as-link"><i class="fas fa-percentage"></i> Commissions</a>
+  <a href="#" class="as-link"><i class="fas fa-file-invoice"></i> Factures</a>
+
+  <div class="as-section">Système</div>
+  <a href="#" class="as-link"><i class="fas fa-cog"></i> Paramètres</a>
+  <a href="#" class="as-link"><i class="fas fa-code"></i> Logs système</a>
+  <a href="#" class="as-link"><i class="fas fa-shield-alt"></i> Sécurité</a>
+
+  <div class="as-bottom">
+    <a href="../login.html" class="as-logout"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+  </div>
+</aside>
+
+<!-- ════════════════════════════════
+     ADMIN MAIN
+════════════════════════════════ -->
+<div class="admin-main">
+
+  <!-- Topbar -->
+  <div class="admin-topbar">
+    <div class="at-left">
+      <div>
+        <div class="at-title">Vue d'ensemble</div>
+        <div class="at-breadcrumb">
+          <a href="#">Admin</a>
+          <i class="fas fa-chevron-right"></i>
+          <span style="color:rgba(245,237,224,.55)">Dashboard</span>
+        </div>
+      </div>
+    </div>
+    <div class="at-right">
+      <!-- Live clock -->
+      <div style="font-size:.72rem;color:rgba(245,237,224,.35);font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.05em" id="admin-clock">--:--:--</div>
+
+      <!-- Search -->
+      <div style="display:flex;align-items:center;gap:7px;background:rgba(200,118,26,.06);border:1px solid rgba(200,118,26,.1);border-radius:8px;padding:0 12px;height:34px">
+        <i class="fas fa-search" style="color:rgba(245,237,224,.3);font-size:.7rem"></i>
+        <input type="text" id="admin-search" placeholder="Rechercher…" style="border:none;background:transparent;font-family:'Outfit',sans-serif;font-size:.78rem;color:var(--cream);outline:none;width:130px"/>
+      </div>
+
+      <a href="#" class="at-btn at-notif-btn" title="Alertes">
+        <i class="fas fa-bell"></i>
+        <span class="at-notif-dot"></span>
+      </a>
+      <a href="#" class="at-btn" title="Messages">
+        <i class="fas fa-envelope"></i>
+      </a>
+      <div class="at-status">
+        <span class="at-status-dot"></span>
+        Système opérationnel
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ ADMIN BODY ══════════ -->
+  <div class="admin-body-inner">
+
+    <!-- Date -->
+    <div style="font-size:.72rem;color:rgba(245,237,224,.35);margin-bottom:18px" id="admin-date"></div>
+
+    <!-- Alert banner -->
+    <div class="admin-alert">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span><strong>5 signalements</strong> en attente de modération · <strong>1 vendeur</strong> en attente de vérification KYC</span>
+      <a href="#">Traiter maintenant →</a>
+      <button class="alert-close" title="Fermer">&times;</button>
+    </div>
+
+    <!-- ── KPI GRID ── -->
+    <div class="admin-kpi-grid">
+      <div class="admin-kpi amber">
+        <div class="akpi-label">GMV ce mois</div>
+        <div class="akpi-value" data-target="127480" data-suffix=" €">0 €</div>
+        <div class="akpi-trend up"><i class="fas fa-arrow-up"></i> +22% vs mois dernier</div>
+      </div>
+      <div class="admin-kpi green">
+        <div class="akpi-label">Commissions récoltées</div>
+        <div class="akpi-value" data-target="10198" data-suffix=" €">0 €</div>
+        <div class="akpi-trend up"><i class="fas fa-arrow-up"></i> +18%</div>
+      </div>
+      <div class="admin-kpi blue">
+        <div class="akpi-label">Membres actifs</div>
+        <div class="akpi-value" data-target="8492">0</div>
+        <div class="akpi-trend up"><i class="fas fa-arrow-up"></i> +127 ce mois</div>
+      </div>
+      <div class="admin-kpi amber">
+        <div class="akpi-label">Vendeurs actifs</div>
+        <div class="akpi-value" data-target="1247">0</div>
+        <div class="akpi-trend up"><i class="fas fa-arrow-up"></i> +34 ce mois</div>
+      </div>
+      <div class="admin-kpi red">
+        <div class="akpi-label">Signalements ouverts</div>
+        <div class="akpi-value" data-target="8">0</div>
+        <div class="akpi-trend down"><i class="fas fa-arrow-up"></i> +3 nouveaux</div>
+      </div>
+    </div>
+
+    <!-- ── CHARTS ROW ── -->
+    <div class="admin-charts-row">
+
+      <!-- GMV mini chart -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title"><i class="fas fa-chart-area"></i> GMV — 14 derniers jours</div>
+          <div style="display:flex;gap:6px">
+            <button class="period-btn active admin-period-btn" style="font-size:.65rem;padding:4px 10px;border-radius:50px;border:1px solid rgba(200,118,26,.2);background:transparent;color:rgba(245,237,224,.5);cursor:pointer">14j</button>
+            <button class="period-btn admin-period-btn" style="font-size:.65rem;padding:4px 10px;border-radius:50px;border:1px solid rgba(200,118,26,.2);background:transparent;color:rgba(245,237,224,.5);cursor:pointer">30j</button>
+          </div>
+        </div>
+        <div class="admin-card-body">
+          <div class="mini-bars" id="mini-bars" style="padding-bottom:8px;align-items:flex-end"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid rgba(200,118,26,.06)">
+            <div style="text-align:center">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--cream)">145k€</div>
+              <div style="font-size:.62rem;color:rgba(245,237,224,.35)">Meilleur jour</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--cream)">72k€</div>
+              <div style="font-size:.62rem;color:rgba(245,237,224,.35)">Moyenne/jour</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--cream)">+22%</div>
+              <div style="font-size:.62rem;color:rgba(245,237,224,.35)">vs période préc.</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:#4ade80">98.7%</div>
+              <div style="font-size:.62rem;color:rgba(245,237,224,.35)">Uptime plateforme</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform health -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title"><i class="fas fa-heartbeat"></i> Santé plateforme</div>
+        </div>
+        <div class="admin-card-body">
+          <div class="health-items">
+            <div class="health-item">
+              <div class="health-row">
+                <span class="health-key">Taux conversion</span>
+                <span class="health-val" style="color:#4ade80">3.8%</span>
+              </div>
+              <div class="health-bar-track"><div class="health-bar-fill" style="width:0;background:linear-gradient(to right,#16a34a,#4ade80)" data-width="38%"></div></div>
+            </div>
+            <div class="health-item">
+              <div class="health-row">
+                <span class="health-key">Satisfaction acheteurs</span>
+                <span class="health-val" style="color:#4ade80">96%</span>
+              </div>
+              <div class="health-bar-track"><div class="health-bar-fill" style="width:0;background:linear-gradient(to right,#16a34a,#4ade80)" data-width="96%"></div></div>
+            </div>
+            <div class="health-item">
+              <div class="health-row">
+                <span class="health-key">Taux litige</span>
+                <span class="health-val" style="color:#fb923c">1.2%</span>
+              </div>
+              <div class="health-bar-track"><div class="health-bar-fill" style="width:0;background:linear-gradient(to right,#c2410c,#fb923c)" data-width="12%"></div></div>
+            </div>
+            <div class="health-item">
+              <div class="health-row">
+                <span class="health-key">Vendeurs vérifiés KYC</span>
+                <span class="health-val" style="color:var(--gold)">87%</span>
+              </div>
+              <div class="health-bar-track"><div class="health-bar-fill" style="width:0;background:linear-gradient(to right,var(--amber),var(--gold))" data-width="87%"></div></div>
+            </div>
+            <div class="health-item">
+              <div class="health-row">
+                <span class="health-key">Temps réponse support</span>
+                <span class="health-val">2.4h moy.</span>
+              </div>
+              <div class="health-bar-track"><div class="health-bar-fill" style="width:0;background:linear-gradient(to right,#3b82f6,#60a5fa)" data-width="60%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity feed -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title"><i class="fas fa-bolt"></i> Activité récente</div>
+          <a href="#" class="admin-link">Tout →</a>
+        </div>
+        <div class="admin-card-body" style="padding-top:4px">
+          <div class="activity-feed">
+            <div class="activity-item">
+              <div class="activity-icon ai-sale"><i class="fas fa-shopping-bag"></i></div>
+              <div>
+                <div class="activity-text"><strong>Nouvelle vente</strong> — Led Zeppelin IV · 89,99€</div>
+                <div class="activity-time">Il y a 3 min</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-user"><i class="fas fa-user-plus"></i></div>
+              <div>
+                <div class="activity-text"><strong>Nouvel inscrit</strong> — claire.d@mail.fr</div>
+                <div class="activity-time">Il y a 8 min</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-report"><i class="fas fa-flag"></i></div>
+              <div>
+                <div class="activity-text"><strong>Signalement</strong> — Produit contrefait suspecté</div>
+                <div class="activity-time">Il y a 22 min</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-prod"><i class="fas fa-plus-circle"></i></div>
+              <div>
+                <div class="activity-text"><strong>Nouveau produit</strong> — Fender Strat '68 · 1 240€</div>
+                <div class="activity-time">Il y a 34 min</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-review"><i class="fas fa-star"></i></div>
+              <div>
+                <div class="activity-text"><strong>Avis 5★</strong> — "Service impeccable, vendeur top"</div>
+                <div class="activity-time">Il y a 1h</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-sale"><i class="fas fa-shopping-bag"></i></div>
+              <div>
+                <div class="activity-text"><strong>Vente · 320€</strong> — Sax alto Selmer · Vintage</div>
+                <div class="activity-time">Il y a 1h 12min</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── USERS + PRODUCTS ── -->
+    <div class="admin-tables-row">
+
+      <!-- Users table -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title"><i class="fas fa-users"></i> Membres récents</div>
+          <a href="#" class="admin-link">Voir les 8 492 →</a>
+        </div>
+        <div class="admin-table users-table">
+          <div class="at-head-row"><span>Membre</span><span>Rôle</span><span>Statut</span><span>Actions</span></div>
+          <div class="at-data-row">
+            <div class="at-user">
+              <div class="at-user-avatar" style="background:linear-gradient(135deg,#c8761a,#8b3a0f)">SM</div>
+              <div><div class="at-user-name">Sophie Martin</div><div class="at-user-email">s.martin@email.fr</div></div>
+            </div>
+            <span class="at-role-badge role-buyer">Acheteur</span>
+            <span class="at-status-pill status-active">Actif</span>
+            <div class="at-actions"><button class="at-action-btn view"><i class="fas fa-eye"></i></button><button class="at-action-btn del"><i class="fas fa-trash"></i></button></div>
+          </div>
+          <div class="at-data-row">
+            <div class="at-user">
+              <div class="at-user-avatar" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">JD</div>
+              <div><div class="at-user-name">Jacques Dubois</div><div class="at-user-email">j.dubois@vinyl.fr</div></div>
+            </div>
+            <span class="at-role-badge role-seller">Vendeur</span>
+            <span class="at-status-pill status-active">Actif</span>
+            <div class="at-actions"><button class="at-action-btn view"><i class="fas fa-eye"></i></button><button class="at-action-btn del"><i class="fas fa-trash"></i></button></div>
+          </div>
+          <div class="at-data-row">
+            <div class="at-user">
+              <div class="at-user-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">ML</div>
+              <div><div class="at-user-name">Marie Lefebvre</div><div class="at-user-email">mlefebvre@mail.com</div></div>
+            </div>
+            <span class="at-role-badge role-seller">Vendeur</span>
+            <span class="at-status-pill status-pending">En attente KYC</span>
+            <div class="at-actions"><button class="at-action-btn view"><i class="fas fa-eye"></i></button><button class="at-action-btn del"><i class="fas fa-trash"></i></button></div>
+          </div>
+          <div class="at-data-row">
+            <div class="at-user">
+              <div class="at-user-avatar" style="background:linear-gradient(135deg,#ef4444,#b91c1c)">PK</div>
+              <div><div class="at-user-name">Pavel K.</div><div class="at-user-email">pka**@mail.ru</div></div>
+            </div>
+            <span class="at-role-badge role-buyer">Acheteur</span>
+            <span class="at-status-pill status-banned">Banni</span>
+            <div class="at-actions"><button class="at-action-btn view"><i class="fas fa-eye"></i></button><button class="at-action-btn del"><i class="fas fa-trash"></i></button></div>
+          </div>
+          <div class="at-data-row">
+            <div class="at-user">
+              <div class="at-user-avatar" style="background:linear-gradient(135deg,#c8761a,#d4a843)">TK</div>
+              <div><div class="at-user-name">Thomas Kern</div><div class="at-user-email">t.kern@retro.de</div></div>
+            </div>
+            <span class="at-role-badge role-seller">Vendeur</span>
+            <span class="at-status-pill status-active">Actif</span>
+            <div class="at-actions"><button class="at-action-btn view"><i class="fas fa-eye"></i></button><button class="at-action-btn del"><i class="fas fa-trash"></i></button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products table -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title"><i class="fas fa-box-open"></i> Produits récents</div>
+          <a href="#" class="admin-link">Voir les 520 →</a>
+        </div>
+        <div class="admin-table products-table">
+          <div class="at-head-row"><span>Produit</span><span>Vendeur</span><span>Prix</span><span>Actions</span></div>
+          <div class="at-data-row">
+            <div class="at-user">
+              <div style="width:28px;height:28px;background:rgba(200,118,26,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">🎵</div>
+              <div><div class="at-user-name at-prod-name">Led Zeppelin IV</div><div class="at-user-email">Vinyle · 1971 · EX</div></div>
+            </div>
+            <span style="font-size:.75rem;color:rgba(245,237,224,.5)">J. Dubois</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:var(--cream)">89,99€</span>
+            <div class="at-actions"><button class="at-action-btn view"><i class="fas fa-eye"></i></button><button class="at-action-btn del"><i class="fas fa-trash"></i></button></div>
+          </div>
+          <div class="at-data-row">
+            <div class="at-user">
+              <div style="width:28px;height:28px;background:rgba(200,118,26,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">🎸</div>
+              <div><div class="at-user-name at-prod-name">Fender Strat '68</div><div class="at-user-email">Instrument · 1968</div></div>
+            </div>
+            <span style="font-size:.75rem;color:rgba(245,237,224,.5)">T. Kern</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:var(--cream)">1 240€</span>
+            <div class="at-actions"><button class="at-action-btn view"><i class="fas fa-eye"></i></button><button class="at-action-btn del"><i class="fas fa-trash"></i></button></div>
+          </div>
+          <div class="at-data-row">
+            <div class="at-user">
+              <div style="width:28px;height:28px;background:rgba(200,118,26,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">🌑</div>
+              <div><div class="at-user-name at-prod-name">Dark Side of the Moon</div><div class="at-user-email">Vinyle · MFSL</div></div>
+            </div>
+            <span style="font-size:.75rem;color:rgba(245,237,224,.5)">J. Dubois</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:var(--cream)">95€</span>
+            <div class="at-actions"><button class="at-action-btn view"><i class="fas fa-eye"></i></button><button class="at-action-btn del"><i class="fas fa-trash"></i></button></div>
+          </div>
+          <div class="at-data-row">
+            <div class="at-user">
+              <div style="width:28px;height:28px;background:rgba(239,68,68,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">🚩</div>
+              <div><div class="at-user-name at-prod-name" style="color:#f87171">Vinyle suspect #4421</div><div class="at-user-email" style="color:rgba(248,113,113,.6)">Signalé · Contrefaçon ?</div></div>
+            </div>
+            <span style="font-size:.75rem;color:rgba(245,237,224,.5)">Inconnu</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:#f87171">24€</span>
+            <div class="at-actions"><button class="at-action-btn view"><i class="fas fa-eye"></i></button><button class="at-action-btn del"><i class="fas fa-trash"></i></button></div>
+          </div>
+          <div class="at-data-row">
+            <div class="at-user">
+              <div style="width:28px;height:28px;background:rgba(200,118,26,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">🎺</div>
+              <div><div class="at-user-name at-prod-name">Kind of Blue</div><div class="at-user-email">Vinyle · 1959</div></div>
+            </div>
+            <span style="font-size:.75rem;color:rgba(245,237,224,.5)">M. Lefebvre</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:var(--cream)">55€</span>
+            <div class="at-actions"><button class="at-action-btn view"><i class="fas fa-eye"></i></button><button class="at-action-btn del"><i class="fas fa-trash"></i></button></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── REPORTS / MODERATION ── -->
+    <div class="admin-card reports-section">
+      <div class="admin-card-header">
+        <div class="admin-card-title"><i class="fas fa-flag"></i> Signalements en attente</div>
+        <span style="background:rgba(239,68,68,.15);color:#f87171;font-size:.62rem;font-weight:800;padding:3px 10px;border-radius:50px">8 ouverts</span>
+      </div>
+      <div>
+        <div class="report-item">
+          <div class="report-icon ri-fraud"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="report-body">
+            <div class="report-title">Produit contrefait suspecté — Vinyle Beatle "Abbey Road" 1969</div>
+            <div class="report-sub">Signalé par 3 utilisateurs · Vendeur : user_4521 · Créé il y a 2h</div>
+          </div>
+          <span class="report-time">2h</span>
+          <div class="report-action-btns">
+            <button class="rap-btn resolve">Résoudre</button>
+            <button class="rap-btn ban">Bannir</button>
+            <button class="rap-btn dismiss">Ignorer</button>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="report-icon ri-spam"><i class="fas fa-robot"></i></div>
+          <div class="report-body">
+            <div class="report-title">Annonces spam multiples — 14 annonces identiques en 1h</div>
+            <div class="report-sub">Détecté automatiquement · Vendeur : retromania99 · Créé il y a 4h</div>
+          </div>
+          <span class="report-time">4h</span>
+          <div class="report-action-btns">
+            <button class="rap-btn resolve">Résoudre</button>
+            <button class="rap-btn ban">Bannir</button>
+            <button class="rap-btn dismiss">Ignorer</button>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="report-icon ri-warn"><i class="fas fa-shield-alt"></i></div>
+          <div class="report-body">
+            <div class="report-title">Paiement suspect hors plateforme — Transaction externe proposée</div>
+            <div class="report-sub">Signalé par l'acheteur · Vendeur : vinylking33 · Créé hier</div>
+          </div>
+          <span class="report-time">1j</span>
+          <div class="report-action-btns">
+            <button class="rap-btn resolve">Résoudre</button>
+            <button class="rap-btn ban">Bannir</button>
+            <button class="rap-btn dismiss">Ignorer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SYSTEM STATS ── -->
+    <div class="sys-stats-row">
+      <div class="sys-stat">
+        <div class="ss-label">Charge serveur</div>
+        <div class="ss-value">34%</div>
+        <div class="ss-bar-track"><div class="ss-bar-fill" style="width:0;background:linear-gradient(to right,#16a34a,#4ade80)" data-width="34%"></div></div>
+      </div>
+      <div class="sys-stat">
+        <div class="ss-label">Mémoire utilisée</div>
+        <div class="ss-value">61%</div>
+        <div class="ss-bar-track"><div class="ss-bar-fill" style="width:0;background:linear-gradient(to right,var(--amber),var(--gold))" data-width="61%"></div></div>
+      </div>
+      <div class="sys-stat">
+        <div class="ss-label">Stockage médias</div>
+        <div class="ss-value">48%</div>
+        <div class="ss-bar-track"><div class="ss-bar-fill" style="width:0;background:linear-gradient(to right,#3b82f6,#60a5fa)" data-width="48%"></div></div>
+      </div>
+      <div class="sys-stat">
+        <div class="ss-label">Uptime (30j)</div>
+        <div class="ss-value">99.8%</div>
+        <div class="ss-bar-track"><div class="ss-bar-fill" style="width:0;background:linear-gradient(to right,#16a34a,#4ade80)" data-width="99.8%"></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" role="alert" aria-live="polite"></div>
+<script src="../js/admin.js"></script>
+</body>
+</html>

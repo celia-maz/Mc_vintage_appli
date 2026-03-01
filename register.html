@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Créer un compte — RetroWave</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- Fixed nav logo -->
+<div class="auth-nav">
+  <a href="index.html" class="auth-nav-logo">
+    <div class="logo-vinyl" style="width:32px;height:32px;border-width:1.5px"></div>
+    <span class="auth-nav-logo-text">Retro<span>Wave</span></span>
+  </a>
+</div>
+
+<div class="auth-page">
+
+  <!-- ════════════════════════
+       LEFT — Visual (dark panel)
+  ════════════════════════ -->
+  <div class="auth-visual">
+
+    <div class="auth-float-1">
+      <div class="auth-float-label">Inscription gratuite</div>
+      <div class="auth-float-value">0 €</div>
+      <div class="auth-float-sub"><i class="fas fa-check" style="font-size:.6rem"></i> Aucun abonnement</div>
+    </div>
+
+    <div class="auth-float-2">
+      <div class="auth-float-label">Commission vendeur</div>
+      <div class="auth-float-value">8% seulement</div>
+      <div class="auth-float-sub"><i class="fas fa-arrow-down" style="font-size:.6rem"></i> La plus basse du marché</div>
+    </div>
+
+    <!-- Vinyl -->
+    <div class="auth-vinyl-wrap">
+      <div class="auth-vinyl"></div>
+    </div>
+
+    <!-- Quote -->
+    <div class="auth-quote">
+      <p class="auth-quote-text">
+        « Rejoignez +1 200 vendeurs passionnés et monétisez votre amour de la musique. »
+      </p>
+      <div class="auth-quote-author">— La communauté RetroWave</div>
+    </div>
+
+    <!-- Perks list -->
+    <div style="
+      position:absolute; bottom:40px; left:40px; right:40px;
+      background:rgba(42,26,8,0.8);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(200,118,26,0.2);
+      border-radius:var(--r-lg);
+      padding:20px 24px;
+      z-index:2;
+    ">
+      <div style="font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">
+        Pourquoi rejoindre RetroWave ?
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:.8rem;color:rgba(245,237,224,.7)">
+          <i class="fas fa-check-circle" style="color:var(--amber);font-size:.85rem"></i>
+          Inscription et boutique <strong style="color:var(--cream)">100% gratuite</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:.8rem;color:rgba(245,237,224,.7)">
+          <i class="fas fa-check-circle" style="color:var(--amber);font-size:.85rem"></i>
+          Seulement <strong style="color:var(--cream)">8% de commission</strong> par vente
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:.8rem;color:rgba(245,237,224,.7)">
+          <i class="fas fa-check-circle" style="color:var(--amber);font-size:.85rem"></i>
+          Dashboard vendeur avec <strong style="color:var(--cream)">analytics en temps réel</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:.8rem;color:rgba(245,237,224,.7)">
+          <i class="fas fa-check-circle" style="color:var(--amber);font-size:.85rem"></i>
+          Paiements sous <strong style="color:var(--cream)">48h</strong> sur votre compte
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:.8rem;color:rgba(245,237,224,.7)">
+          <i class="fas fa-check-circle" style="color:var(--amber);font-size:.85rem"></i>
+          Accès à <strong style="color:var(--cream)">+8 500 acheteurs</strong> actifs
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════════════
+       RIGHT — Register Form
+  ════════════════════════ -->
+  <div class="auth-form-panel">
+
+    <a href="login.html" class="auth-back">
+      <i class="fas fa-arrow-left"></i> Déjà un compte ? Se connecter
+    </a>
+
+    <!-- SUCCESS STATE (hidden until submit) -->
+    <div class="auth-success" id="register-success">
+      <div class="success-icon"><i class="fas fa-check"></i></div>
+      <h2 class="success-title">Compte créé !</h2>
+      <p class="success-desc">
+        Bienvenue sur RetroWave ! Votre compte a été créé avec succès.<br>
+        Vous allez être redirigé vers votre espace personnel.
+      </p>
+      <div style="display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.82rem">
+        <i class="fas fa-spinner fa-spin" style="color:var(--amber)"></i> Redirection en cours…
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div id="register-form-wrap">
+
+      <div class="auth-heading">
+        <div class="tag" style="margin-bottom:12px">Gratuit & rapide</div>
+        <h1 class="auth-title">
+          Créer mon <em>compte</em>
+        </h1>
+        <p class="auth-subtitle">
+          Déjà inscrit ? <a href="login.html">Se connecter</a>
+        </p>
+      </div>
+
+      <!-- Account type selector -->
+      <div style="margin-bottom:24px">
+        <div style="font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sienna);margin-bottom:10px">
+          Je souhaite…
+        </div>
+        <div class="account-type-grid">
+          <div class="account-type-opt active" data-type="buyer">
+            <input type="radio" name="account-type" value="buyer" checked />
+            <div class="ato-icon">🛒</div>
+            <div class="ato-label">Acheter</div>
+            <div class="ato-desc">Découvrir et acheter des produits musicaux vintage</div>
+          </div>
+          <div class="account-type-opt" data-type="seller">
+            <input type="radio" name="account-type" value="seller" />
+            <div class="ato-icon">🏪</div>
+            <div class="ato-label">Vendre</div>
+            <div class="ato-desc">Créer ma boutique et vendre ma collection</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social register -->
+      <div class="social-login">
+        <button type="button" class="social-btn social-google">
+          <i class="fab fa-google"></i> Google
+        </button>
+        <button type="button" class="social-btn social-facebook">
+          <i class="fab fa-facebook-f"></i> Facebook
+        </button>
+      </div>
+
+      <div class="auth-divider"><span>ou avec votre email</span></div>
+
+      <form class="auth-form" id="register-form" novalidate>
+
+        <!-- Name row -->
+        <div class="auth-row">
+          <div class="auth-field">
+            <label class="auth-label" for="first-name">Prénom <span style="color:var(--rust)">*</span></label>
+            <div class="auth-input-wrap">
+              <i class="fas fa-user auth-input-icon"></i>
+              <input type="text" id="first-name" class="auth-input" placeholder="Jean" required autocomplete="given-name" />
+            </div>
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="last-name">Nom <span style="color:var(--rust)">*</span></label>
+            <div class="auth-input-wrap">
+              <i class="fas fa-user auth-input-icon"></i>
+              <input type="text" id="last-name" class="auth-input" placeholder="Dupont" required autocomplete="family-name" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="auth-field">
+          <label class="auth-label" for="reg-email">Adresse email <span style="color:var(--rust)">*</span></label>
+          <div class="auth-input-wrap">
+            <i class="fas fa-envelope auth-input-icon"></i>
+            <input type="email" id="reg-email" class="auth-input" placeholder="votre@email.com" required autocomplete="email" />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="auth-field">
+          <label class="auth-label" for="password">Mot de passe <span style="color:var(--rust)">*</span></label>
+          <div class="auth-input-wrap">
+            <i class="fas fa-lock auth-input-icon"></i>
+            <input
+              type="password"
+              id="password"
+              class="auth-input"
+              placeholder="Minimum 8 caractères"
+              required
+              autocomplete="new-password"
+              style="padding-right:44px"
+            />
+            <span class="auth-input-toggle"><i class="fas fa-eye"></i></span>
+          </div>
+          <!-- Strength indicator -->
+          <div class="password-strength" id="password-strength">
+            <div class="strength-bars">
+              <div class="strength-bar"></div>
+              <div class="strength-bar"></div>
+              <div class="strength-bar"></div>
+              <div class="strength-bar"></div>
+            </div>
+            <div class="strength-label" id="strength-label">Faible</div>
+          </div>
+        </div>
+
+        <!-- Confirm password -->
+        <div class="auth-field">
+          <label class="auth-label" for="confirm-password">Confirmer le mot de passe <span style="color:var(--rust)">*</span></label>
+          <div class="auth-input-wrap">
+            <i class="fas fa-lock auth-input-icon"></i>
+            <input
+              type="password"
+              id="confirm-password"
+              class="auth-input"
+              placeholder="••••••••"
+              required
+              autocomplete="new-password"
+              style="padding-right:44px"
+            />
+            <span class="auth-input-toggle"><i class="fas fa-eye"></i></span>
+          </div>
+          <div class="auth-input-error" id="pw-match-error" style="display:none">
+            <i class="fas fa-exclamation-circle" style="font-size:.7rem"></i> Les mots de passe ne correspondent pas
+          </div>
+        </div>
+
+        <!-- Seller extras (shown when "Vendre" selected) -->
+        <div class="seller-extras" id="seller-extras">
+          <div class="seller-extras-title">
+            <i class="fas fa-store"></i> Informations boutique
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label" for="shop-name">Nom de votre boutique <span style="color:var(--rust)">*</span></label>
+            <div class="auth-input-wrap">
+              <i class="fas fa-store auth-input-icon"></i>
+              <input type="text" id="shop-name" class="auth-input" placeholder="Ex: VinylVault Paris" />
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label" for="specialty">Spécialité musicale</label>
+            <div class="auth-input-wrap">
+              <i class="fas fa-music auth-input-icon"></i>
+              <select id="specialty" class="auth-input" style="padding-left:44px;appearance:none">
+                <option value="">Choisir une spécialité…</option>
+                <option value="rock">Rock & Classic Rock</option>
+                <option value="jazz">Jazz & Blues</option>
+                <option value="pop">Pop & Electro</option>
+                <option value="world">Musiques du monde</option>
+                <option value="classique">Musique classique</option>
+                <option value="instruments">Instruments vintage</option>
+                <option value="tout">Tous genres</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label" for="shop-bio">Description courte</label>
+            <textarea
+              id="shop-bio"
+              class="auth-input"
+              placeholder="Décrivez votre passion et votre collection en quelques mots…"
+              rows="3"
+              style="padding-top:12px;resize:vertical;height:auto;padding-left:16px"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Checkboxes -->
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer">
+            <input type="checkbox" id="terms-check" style="accent-color:var(--amber);width:16px;height:16px;margin-top:2px;flex-shrink:0" required />
+            <span class="auth-terms">
+              J'accepte les <a href="#">Conditions d'utilisation</a> et la <a href="#">Politique de confidentialité</a> de RetroWave. <span style="color:var(--rust)">*</span>
+            </span>
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <input type="checkbox" style="accent-color:var(--amber);width:16px;height:16px" />
+            <span style="font-size:.78rem;color:var(--muted)">
+              Recevoir les newsletters et offres exclusives par email
+            </span>
+          </label>
+        </div>
+
+        <button type="submit" class="auth-submit" id="register-btn">
+          <i class="fas fa-rocket"></i> Créer mon compte gratuitement
+        </button>
+
+      </form>
+
+    </div>
+
+    <div class="auth-switch">
+      Déjà un compte ? <a href="login.html">Se connecter</a>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" role="alert" aria-live="polite"></div>
+<script src="js/auth.js"></script>
+</body>
+</html>
